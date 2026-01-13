@@ -70,7 +70,7 @@ class _pageRequestDetailsState extends State<pageRequestDetails> {
                                   value: loadingProgress.expectedTotalBytes !=
                                           null
                                       ? loadingProgress.cumulativeBytesLoaded /
-                                          loadingProgress.expectedTotalBytes!
+                                          loadingProgress.expectedTotalBytes ?? 0
                                       : null,
                                 ),
                               );

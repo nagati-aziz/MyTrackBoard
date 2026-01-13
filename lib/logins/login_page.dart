@@ -236,8 +236,10 @@ class _LoginPageState extends State<LoginPage> {
                                                   password:
                                                       passwordController.text)
                                               .then((value) {
-                                            if (FirebaseAuth.instance
-                                                .currentUser!.emailVerified) {
+                                            final user = FirebaseAuth
+                                                .instance.currentUser;
+                                            if (user != null &&
+                                                user.emailVerified) {
                                               setState(() {
                                                 loading = false;
                                               });

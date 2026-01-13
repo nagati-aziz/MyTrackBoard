@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide ModalBottomSheetRoute;
 import 'package:iconly/iconly.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:todo_app/logins/login_page.dart';
@@ -340,7 +340,8 @@ class _ProfileState extends State<Profile> {
 
   Future<Map<String, dynamic>> getData() async {
     FirebaseDatabase.instance
-        .ref('Users')
+        .ref()
+        .child('Users')
         .child(FirebaseAuth.instance.currentUser!.uid)
         .get()
         .then((value) {

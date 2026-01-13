@@ -184,7 +184,7 @@ class _UsersRequestsState extends State<UsersRequests> {
                                             null
                                         ? loadingProgress
                                                 .cumulativeBytesLoaded /
-                                            loadingProgress.expectedTotalBytes!
+                                            loadingProgress.expectedTotalBytes ?? 0
                                         : null,
                                   ),
                                 );

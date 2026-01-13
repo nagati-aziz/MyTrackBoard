@@ -24,7 +24,7 @@ class _MyTeamState extends State<MyTeam> {
   }
   @override
   Widget build(BuildContext context) {
-    final ref = FirebaseDatabase.instance.ref('UsersTeams').child(widget.id);
+    final ref = FirebaseDatabase.instance.ref().child('UsersTeams').child(widget.id);
 
 
   return SafeArea(
@@ -205,7 +205,8 @@ class _MyTeamState extends State<MyTeam> {
                     print(data);
                     return InkWell(
                         onTap: (){
-                          if(data['userid'] == FirebaseAuth.instance.currentUser!.uid){
+                          final user = FirebaseAuth.instance.currentUser;
+                          if (user != null && data['userid'] == user.uid) {
                             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("It's You!")));
                           }
 
@@ -277,7 +278,7 @@ class _MyTeamState extends State<MyTeam> {
         ));
   }
   Future<Map<String,dynamic>>getData()async{
-    FirebaseDatabase.instance.ref('Teams').child(widget.id.toString()).get().then((value) {
+    FirebaseDatabase.instance.ref().child('Teams').child(widget.id.toString()).get().then((value) {
       if(value.value!=null){
         setState(() {
           data=jsonDecode(jsonEncode(value.value));

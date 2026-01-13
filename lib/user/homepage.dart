@@ -468,7 +468,8 @@ class _HomePageState extends State<HomePage> {
           Map<String,dynamic>data = {};
           for(var task in event.snapshot.children){
             data = jsonDecode(jsonEncode(task.value));
-            if(data['user']==FirebaseAuth.instance.currentUser!.uid){
+            final user = FirebaseAuth.instance.currentUser;
+            if (user != null && data['user'] == user.uid) {
               if (mounted) {
                 setState(() {
                   tasksCount = (int.parse(tasksCount)+1).toString();
@@ -482,14 +483,15 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<String> getRequests() async {
-    FirebaseDatabase.instance.ref('Requests').onValue.listen((event) {
+    FirebaseDatabase.instance.ref().child('Requests').onValue.listen((event) {
       Map<String, dynamic> data = {};
       requests = '0';
 
       for (var child in event.snapshot.children) {
         data = jsonDecode(jsonEncode(child.value));
         if (mounted) {
-          if (data['by'] == FirebaseAuth.instance.currentUser!.uid) {
+          final user = FirebaseAuth.instance.currentUser;
+          if (user != null && data['by'] == user.uid) {
             setState(() {
               requests = (int.parse(requests.toString()) +1).toString();
             });
@@ -501,15 +503,19 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<String> getHolidayRequests() async {
-    FirebaseDatabase.instance.ref('HolidaysRequests').onValue.listen((event) {
+    FirebaseDatabase.instance.ref().child('HolidaysRequests').onValue.listen((event) {
       Map<String, dynamic> data = {};
        holidayRequests = '0';
       for (var child in event.snapshot.children) {
         data = jsonDecode(jsonEncode(child.value));
         if (mounted) {
-          if (data['by'] == FirebaseAuth.instance.currentUser!.uid) {
+          final user = FirebaseAuth.instance.currentUser;
+          if (user != null && data['by'] == user.uid) {
             print(data['by']);
-            print(FirebaseAuth.instance.currentUser!.uid);
+            final user = FirebaseAuth.instance.currentUser;
+            if (user != null) {
+              print(user.uid);
+            }
             setState(() {
               holidayRequests = (int.parse(holidayRequests.toString()) +1).toString();
             });
@@ -523,7 +529,7 @@ class _HomePageState extends State<HomePage> {
   Future<String> getTeamMembersCount() async {
     FirebaseDatabase.instance
         .ref('UsersTeamKey')
-        .child(FirebaseAuth.instance.currentUser!.uid)
+        .child(FirebaseAuth.instance.currentUser?.uid ?? "")
         .get()
         .then((value) {
       if (value.value != null) {

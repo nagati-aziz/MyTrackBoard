@@ -440,29 +440,26 @@ class _RegisterPageState extends State<RegisterPage> {
                                               Future.delayed(
                                                   const Duration(seconds: 1),
                                                   () {
-                                                FirebaseDatabase.instance
-                                                    .ref('Users')
-                                                    .child(FirebaseAuth.instance
-                                                        .currentUser!.uid)
-                                                    .set({
-                                                  "email":
-                                                      usernameController.text,
-                                                  "age":
-                                                      age.text,
-                                                  "phone":
-                                                      phone.text,
-                                                  "cin":
-                                                      cin.text,
-                                                  "name":
-                                                      fullname.text,
-                                                  "password":
-                                                      passwordController.text,
-                                                  "date":
-                                                      DateTime.now().toString(),
-                                                });
-                                                FirebaseAuth
-                                                    .instance.currentUser!
-                                                    .sendEmailVerification();
+                                                final user = FirebaseAuth
+                                                    .instance.currentUser;
+                                                if (user != null) {
+                                                  FirebaseDatabase.instance
+                                                      .ref('Users')
+                                                      .child(user.uid)
+                                                      .set({
+                                                    "email":
+                                                        usernameController.text,
+                                                    "age": age.text,
+                                                    "phone": phone.text,
+                                                    "cin": cin.text,
+                                                    "name": fullname.text,
+                                                    "password":
+                                                        passwordController.text,
+                                                    "date": DateTime.now()
+                                                        .toString(),
+                                                  });
+                                                  user.sendEmailVerification();
+                                                }
                                                 ScaffoldMessenger.of(context)
                                                     .showSnackBar(
                                                         const SnackBar(

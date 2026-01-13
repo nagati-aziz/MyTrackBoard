@@ -25,7 +25,7 @@ class _RequestsPageState extends State<RequestsPage> {
     super.dispose();
   }
 
-  String id = FirebaseAuth.instance.currentUser!.uid;
+  String? id = FirebaseAuth.instance.currentUser?.uid;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +46,7 @@ class _RequestsPageState extends State<RequestsPage> {
                     icon: const Icon(Icons.add))
               ]),
           body: FirebaseAnimatedList(
-            query: FirebaseDatabase.instance.ref('Requests'),
+            query: FirebaseDatabase.instance.ref().child('Requests'),
             itemBuilder: (context, snapshot, animation, index) {
               final json = snapshot.value;
               Map<String, dynamic> data = jsonDecode(jsonEncode(json));
@@ -96,7 +96,7 @@ class _RequestsPageState extends State<RequestsPage> {
                                           Radius.circular(10))),
                                   child: InkWell(
                                       onTap: () {
-                                        FirebaseDatabase.instance.ref('Requests').child(snapshot.key.toString()).remove();
+                                        FirebaseDatabase.instance.ref().child('Requests').child(snapshot.key.toString()).remove();
                                       },
                                       child: const Icon(
                                         Icons.delete,
@@ -132,7 +132,7 @@ class _RequestsPageState extends State<RequestsPage> {
                                             child: CircularProgressIndicator(
                                               value: loadingProgress.expectedTotalBytes != null
                                                   ? loadingProgress.cumulativeBytesLoaded /
-                                                  loadingProgress.expectedTotalBytes!
+                                                  loadingProgress.expectedTotalBytes ?? 0
                                                   : null,
                                             ),
                                           );

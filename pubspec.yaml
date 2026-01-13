@@ -44,19 +44,18 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^1.0.0
-  firebase_auth: ^3.3.17
-  firebase_database: ^9.0.13
-  firebase_core: any
-  modal_bottom_sheet: any
-  firebase_storage: any
-  cloud_firestore: any
-  image_picker: any
-  progress_indicators: any
-  percent_indicator: any
-  iconly: any
-  flutter_local_notifications: ^5.0.0+4
-  firebase_messaging: ^10.0.0
+  flutter_lints: ^3.0.1
+  firebase_auth: ^4.16.0
+  firebase_database: ^10.4.0
+  firebase_core: ^2.24.2
+  modal_bottom_sheet: ^3.0.0-pre
+  firebase_storage: ^11.6.0
+  cloud_firestore: ^4.14.0
+  image_picker: ^1.0.4
+  percent_indicator: ^4.2.3
+  iconly: ^1.0.1
+  flutter_local_notifications: ^16.3.0
+  firebase_messaging: ^14.7.10
 
 
 # For information on the generic Dart part of this file, see the

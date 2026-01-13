@@ -17,7 +17,7 @@ class MyTasks extends StatefulWidget {
 }
 
 class _MyTasksState extends State<MyTasks> {
-  final ref = FirebaseDatabase.instance.ref('AllTasks');
+  final ref = FirebaseDatabase.instance.ref().child('AllTasks');
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -39,7 +39,7 @@ class _MyTasksState extends State<MyTasks> {
                 Animation<double> animation, int index) {
               final json = snapshot.value;
               Map<String,dynamic> data = jsonDecode(jsonEncode(json));
-              if(data['user']==FirebaseAuth.instance.currentUser!.uid){
+              if(data['user']==FirebaseAuth.instance.currentUser?.uid){
                 return InkWell(
                     onTap: (){
                     },
@@ -118,12 +118,15 @@ class _MyTasksState extends State<MyTasks> {
                                         children: [
                                           InkWell(
                                             onTap: (){
-                                              FirebaseDatabase.instance
-                                                  .ref('Tasks')
-                                                  .child(FirebaseAuth
-                                                  .instance.currentUser!.uid)
-                                                  .child(snapshot.key.toString()).child('status')
-                                                  .set('Completed');
+                                              final user = FirebaseAuth.instance.currentUser;
+                                              if (user != null) {
+                                                FirebaseDatabase.instance
+                                                    .ref('Tasks')
+                                                    .child(user.uid)
+                                                    .child(snapshot.key.toString())
+                                                    .child('status')
+                                                    .set('Completed');
+                                              }
 
                                               FirebaseDatabase.instance
                                                   .ref('AllTasks')
@@ -151,11 +154,14 @@ class _MyTasksState extends State<MyTasks> {
                                           SizedBox(width: 8,),
                                           InkWell(
                                             onTap: (){
-                                              FirebaseDatabase.instance
-                                                  .ref('Tasks')
-                                                  .child(FirebaseAuth
-                                                  .instance.currentUser!.uid)
-                                                  .child(snapshot.key.toString()).remove();
+                                              final user = FirebaseAuth.instance.currentUser;
+                                              if (user != null) {
+                                                FirebaseDatabase.instance
+                                                    .ref('Tasks')
+                                                    .child(user.uid)
+                                                    .child(snapshot.key.toString())
+                                                    .remove();
+                                              }
 
                                               FirebaseDatabase.instance
                                                   .ref('AllTasks')

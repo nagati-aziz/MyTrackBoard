@@ -17,7 +17,7 @@ class TeamsPage extends StatefulWidget {
 }
 
 class _TeamsPageState extends State<TeamsPage> {
-  final ref = FirebaseDatabase.instance.ref('Teams');
+  final ref = FirebaseDatabase.instance.ref().child('Teams');
   @override
   Widget build(BuildContext context) {
     return SafeArea(

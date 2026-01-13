@@ -263,27 +263,30 @@ class _EditProfileState extends State<EditProfile> with WidgetsBindingObserver {
                                 setState(() {
                                   loading = true;
                                 });
-                                FirebaseDatabase.instance
-                                    .ref('Users')
-                                    .child(
-                                        FirebaseAuth.instance.currentUser!.uid)
-                                    .child('name').set(name.text);
-                                FirebaseDatabase.instance
-                                    .ref('Users')
-                                    .child(
-                                    FirebaseAuth.instance.currentUser!.uid)
-                                    .child('cin').set(cin.text);
-                                FirebaseDatabase.instance
-                                    .ref('Users')
-                                    .child(
-                                    FirebaseAuth.instance.currentUser!.uid)
-                                    .child('phone').set(phone.text);
+                                final user = FirebaseAuth.instance.currentUser;
+                                if (user != null) {
+                                  FirebaseDatabase.instance
+                                      .ref('Users')
+                                      .child(user.uid)
+                                      .child('name')
+                                      .set(name.text);
+                                  FirebaseDatabase.instance
+                                      .ref('Users')
+                                      .child(user.uid)
+                                      .child('cin')
+                                      .set(cin.text);
+                                  FirebaseDatabase.instance
+                                      .ref('Users')
+                                      .child(user.uid)
+                                      .child('phone')
+                                      .set(phone.text);
 
-                                FirebaseDatabase.instance
-                                    .ref('Users')
-                                    .child(
-                                    FirebaseAuth.instance.currentUser!.uid)
-                                    .child('age').set(age.text);
+                                  FirebaseDatabase.instance
+                                      .ref('Users')
+                                      .child(user.uid)
+                                      .child('age')
+                                      .set(age.text);
+                                }
                                   Navigator.pop(context);
 
                               }
@@ -414,7 +417,18 @@ class _EditProfileState extends State<EditProfile> with WidgetsBindingObserver {
                         height: 50,
                         child: TextButton(
                           onPressed: ()  {
-                            FirebaseAuth.instance.sendPasswordResetEmail(email: FirebaseAuth.instance.currentUser!.email.toString()).then((value) {
+                            final user = FirebaseAuth.instance.currentUser;
+                            if (user != null && user.email != null) {
+                              FirebaseAuth.instance
+                                  .sendPasswordResetEmail(email: user.email!)
+                                  .then((value) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                        content: Text(
+                                            'Password reset link sent to your email address')));
+                                Navigator.pop(context);
+                              });
+                            }
                               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Password reset link sent to your email address')));
                               Navigator.pop(context);
                             });

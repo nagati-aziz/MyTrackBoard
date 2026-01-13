@@ -30,7 +30,7 @@ class _UsersHolidaysRequestsState extends State<UsersHolidaysRequests> {
             backgroundColor: Colors.white,
             title: const Text('Users Holidays Requests'),),
           body: FirebaseAnimatedList(
-            query: FirebaseDatabase.instance.ref('HolidaysRequests'),
+            query: FirebaseDatabase.instance.ref().child('HolidaysRequests'),
             itemBuilder: (context, snapshot, animation, index) {
               final json = snapshot.value;
               Map<String, dynamic> data = jsonDecode(jsonEncode(json));
@@ -80,7 +80,7 @@ class _UsersHolidaysRequestsState extends State<UsersHolidaysRequests> {
                                         children: [
                                           InkWell(
                                               onTap: () {
-                                                FirebaseDatabase.instance.ref('HolidaysRequests').child(snapshot.key.toString()).child('status').set('Accepted');
+                                                FirebaseDatabase.instance.ref().child('HolidaysRequests').child(snapshot.key.toString()).child('status').set('Accepted');
                                               },
                                               child: Container(
                                                   padding:const EdgeInsets.only(left: 20,right: 20),
@@ -199,7 +199,7 @@ class _UsersHolidaysRequestsState extends State<UsersHolidaysRequests> {
                                                 null
                                                 ? loadingProgress
                                                 .cumulativeBytesLoaded /
-                                                loadingProgress.expectedTotalBytes!
+                                                loadingProgress.expectedTotalBytes ?? 0
                                                 : null,
                                           ),
                                         );
