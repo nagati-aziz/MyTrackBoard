@@ -199,7 +199,7 @@ class _CreateTaskState extends State<CreateTask> {
                                       "dueDate": selectedDate.toString(),
                                       "status": 'pending',
                                       "user": FirebaseAuth
-                                          .instance.currentUser!.uid
+                                          .instance.currentUser?.uid
                                     });
 
                                     setState(() {

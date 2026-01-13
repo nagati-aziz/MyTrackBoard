@@ -28,15 +28,18 @@ class _CreateRequestState extends State<CreateRequest> {
   String path = '';
 
   Future<String> pickImage() async {
-    final pickedFile = await picker.getImage(source: ImageSource.gallery);
-    setState(() {
-      _imageFile = File(pickedFile!.path);
-      picked = true;
-    });
-    return pickedFile!.path;
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      setState(() {
+        _imageFile = File(pickedFile.path);
+        picked = true;
+      });
+      return pickedFile.path;
+    }
+    return '';
   }
 
-  String userId = FirebaseAuth.instance.currentUser!.uid.toString();
+  String? userId = FirebaseAuth.instance.currentUser?.uid.toString();
   String url = '';
 
   Future<String> uploadImagetFirebase(String imagePath) async {
@@ -221,7 +224,7 @@ class _CreateRequestState extends State<CreateRequest> {
                                           "by": userId,
                                           'date': DateTime.now().toString(),
                                           'email': FirebaseAuth
-                                              .instance.currentUser!.email
+                                              .instance.currentUser?.email
                                               .toString(),
                                           'status':"Pending"
                                         });

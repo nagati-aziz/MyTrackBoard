@@ -506,30 +506,33 @@ class _AdminPanelState extends State<AdminPanel> {
   }
 
   Future<String> getTeamTasks() async {
-    FirebaseDatabase.instance
-        .ref('UsersTeamsId')
-        .child(FirebaseAuth.instance.currentUser!.uid)
-        .get()
-        .then((value) {
-      if (value.value != null) {
-        if(mounted){
-          setState(() {
-            id = value.value.toString();
-          });
-        }
-        FirebaseDatabase.instance
-            .ref('TeamTasks')
-            .child(id)
-            .onValue
-            .listen((event) {
-          if(mounted){
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+      FirebaseDatabase.instance
+          .ref('UsersTeamsId')
+          .child(user.uid)
+          .get()
+          .then((value) {
+        if (value.value != null) {
+          if (mounted) {
             setState(() {
-              requests = event.snapshot.children.length.toString();
+              id = value.value.toString();
             });
           }
-        });
-      }
-    });
+          FirebaseDatabase.instance
+              .ref('TeamTasks')
+              .child(id)
+              .onValue
+              .listen((event) {
+            if (mounted) {
+              setState(() {
+                requests = event.snapshot.children.length.toString();
+              });
+            }
+          });
+        }
+      });
+    }
     return requests;
   }
 

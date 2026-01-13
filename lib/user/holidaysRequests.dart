@@ -26,7 +26,7 @@ class _HolidaysRequestsPageState extends State<HolidaysRequestsPage> {
     super.dispose();
   }
 
-  String id = FirebaseAuth.instance.currentUser!.uid;
+  String? id = FirebaseAuth.instance.currentUser?.uid;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +47,7 @@ class _HolidaysRequestsPageState extends State<HolidaysRequestsPage> {
                     icon: const Icon(Icons.add))
               ]),
           body: FirebaseAnimatedList(
-            query: FirebaseDatabase.instance.ref('HolidaysRequests'),
+            query: FirebaseDatabase.instance.ref().child('HolidaysRequests'),
             itemBuilder: (context, snapshot, animation, index) {
               final json = snapshot.value;
               Map<String, dynamic> data = jsonDecode(jsonEncode(json));
@@ -97,7 +97,7 @@ class _HolidaysRequestsPageState extends State<HolidaysRequestsPage> {
                                           Radius.circular(10))),
                                   child: InkWell(
                                       onTap: () {
-                                        FirebaseDatabase.instance.ref('HolidaysRequests').child(snapshot.key.toString()).remove();
+                                        FirebaseDatabase.instance.ref().child('HolidaysRequests').child(snapshot.key.toString()).remove();
                                       },
                                       child: const Icon(
                                         Icons.delete,
@@ -133,7 +133,7 @@ class _HolidaysRequestsPageState extends State<HolidaysRequestsPage> {
                                             child: CircularProgressIndicator(
                                               value: loadingProgress.expectedTotalBytes != null
                                                   ? loadingProgress.cumulativeBytesLoaded /
-                                                  loadingProgress.expectedTotalBytes!
+                                                  loadingProgress.expectedTotalBytes ?? 0
                                                   : null,
                                             ),
                                           );
